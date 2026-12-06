@@ -9,6 +9,15 @@ const LINKS = [
   { view: 'schools', path: '/escoles', label: 'footer.schools' },
 ];
 
+// Marca de quien desarrolla la web (CEROCAOS): dos "C" altas y estrechas, la
+// azul a la izquierda y la clara solapada a la derecha, con las puntas hacia dentro.
+const DeveloperMark = () => (
+  <svg viewBox="0 0 18 22" className="h-6 w-auto" aria-hidden="true" focusable="false">
+    <path d="M8.6 2H4.5A2.5 2.5 0 0 0 2 4.5v13A2.5 2.5 0 0 0 4.5 20h4.1" fill="none" stroke="#0351b4" strokeWidth="4" />
+    <path d="M16.2 7.2V4.3A2.3 2.3 0 0 0 13.9 2h-2.2A2.3 2.3 0 0 0 9.4 4.3v13.4A2.3 2.3 0 0 0 11.7 20h2.2a2.3 2.3 0 0 0 2.3-2.3v-2.9" fill="none" stroke="#d9d5cf" strokeWidth="3.6" />
+  </svg>
+);
+
 // Peu de pàgina: camp invers (tinta), una invitació, els enllaços legals i el
 // nom tallat per la vora inferior. A la portada ocupa tota la pantalla; a la
 // resta de pàgines és més baix (`compact`).
@@ -66,6 +75,13 @@ export const Footer = ({ compact = false, isAdmin, navigateTo, seedDatabase, con
           <MillWheel className="monument-wheel" />
           <span>LINS</span>
         </div>
+      </div>
+
+      {/* Crèdit de desenvolupament: tapa la part baixa del nom (el talla). */}
+      <div className="relative z-10 -mx-5 flex items-center justify-center gap-3 whitespace-nowrap bg-ink px-5 py-6 text-[0.8125rem] uppercase tracking-[0.12em] text-paper/60 md:-mx-6 md:px-6 md:text-small md:tracking-[0.2em]">
+        <span>Desarrollado por</span>
+        <DeveloperMark />
+        <span translate="no">Cerocaos</span>
       </div>
     </footer>
   );
